@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Wire ⚡ — Breaking Discord News</title>
+<meta name="description" content="The pulse of Discord. Breaking news, drama, outages, and community highlights.">
+<meta property="og:title" content="Discord Wire ⚡">
+<meta property="og:description" content="The pulse of Discord. Breaking news, drama, and community highlights.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://discordwirenews.com">
+<meta property="og:image" content="https://discordwirenews.com/discord-wire-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discord Wire ⚡ — Breaking Discord News">
+<meta name="twitter:description" content="The pulse of Discord. Breaking news, drama, outages, and community highlights.">
+<meta name="twitter:image" content="https://discordwirenews.com/discord-wire-og.png">
+<link rel="canonical" href="https://discordwirenews.com">
+<link rel="alternate" type="application/rss+xml" title="Discord Wire RSS" href="https://discordwirenews.com/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9062981126971441" crossorigin="anonymous"></script>
+<style>
+:root {
+  --bg: #0f1114;
+  --card: #1a1d23;
+  --card-hover: #22262e;
+  --border: rgba(88,101,242,0.15);
+  --accent: #5865F2;
+  --accent-glow: rgba(88,101,242,0.3);
+  --text: #e0e1e5;
+  --text-dim: #8e9297;
+  --green: #57F287;
+  --red: #ED4245;
+  --yellow: #FEE75C;
+  --pink: #EB459E;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: #7983f5; }
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(15,17,20,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-size: 1.5em; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.logo span { font-size: 0.7em; }
+.header-time { color: var(--text-dim); font-size: 0.85em; }
+
+/* Category Tabs */
+.tabs {
+  max-width: 1200px; margin: 16px auto 0;
+  padding: 0 20px;
+  display: flex; gap: 8px; overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 6px 16px; border-radius: 20px;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text-dim); font-size: 0.85em; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab:hover, .tab.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* Main Grid */
+.container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 340px;
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* Top Story */
+.top-story {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(88,101,242,0.15), rgba(235,69,158,0.1));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.top-story:hover { transform: translateY(-2px); }
+.top-story .badge {
+  display: inline-block; padding: 4px 12px;
+  background: var(--accent); color: #fff;
+  border-radius: 20px; font-size: 0.75em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+.top-story-inner {
+  display: flex; gap: 24px; align-items: center;
+}
+.top-story-text { flex: 1; }
+.top-story-img {
+  width: 280px; height: 180px; flex-shrink: 0;
+  border-radius: 12px; object-fit: cover;
+  background: linear-gradient(135deg, rgba(88,101,242,0.3), rgba(235,69,158,0.2));
+}
+.top-story-img-fallback {
+  width: 280px; height: 180px; flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(88,101,242,0.4), rgba(235,69,158,0.3));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4em;
+}
+@media (max-width: 700px) {
+  .top-story-inner { flex-direction: column-reverse; }
+  .top-story-img { width: 100%; height: 160px; }
+}
+.top-story h2 {
+  font-size: 1.8em; font-weight: 800; line-height: 1.2;
+  margin-bottom: 8px;
+}
+.top-story .meta { color: var(--text-dim); font-size: 0.85em; }
+
+/* News Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent-glow);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.card .cat {
+  display: inline-block; padding: 2px 8px;
+  border-radius: 4px; font-size: 0.7em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.cat-drama { background: rgba(237,66,69,0.2); color: var(--red); }
+.cat-outage { background: rgba(254,231,92,0.2); color: var(--yellow); }
+.cat-feature { background: rgba(87,242,135,0.2); color: var(--green); }
+.cat-community { background: rgba(88,101,242,0.2); color: var(--accent); }
+.cat-bots { background: rgba(235,69,158,0.2); color: var(--pink); }
+.cat-leaks { background: rgba(255,255,255,0.1); color: #fff; }
+.card h3 { font-size: 1em; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+.card .meta { color: var(--text-dim); font-size: 0.8em; }
+.card .source { color: var(--text-dim); font-size: 0.75em; margin-top: 8px; }
+
+.news-col { display: flex; flex-direction: column; gap: 12px; }
+
+/* Sidebar */
+.sidebar { display: flex; flex-direction: column; gap: 20px; }
+.sidebar-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.sidebar-section h3 {
+  font-size: 0.9em; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Polls */
+.poll { margin-bottom: 16px; }
+.poll-q {
+  font-size: 0.95em; font-weight: 600;
+  margin-bottom: 10px;
+}
+.poll-option {
+  position: relative;
+  background: rgba(88,101,242,0.1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.poll-option:hover { border-color: var(--accent); }
+.poll-option.voted { border-color: var(--accent); }
+.poll-bar {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: rgba(88,101,242,0.2);
+  border-radius: 8px;
+  transition: width 0.5s ease;
+}
+.poll-label {
+  position: relative; z-index: 1;
+  display: flex; justify-content: space-between;
+  font-size: 0.85em;
+}
+.poll-pct { font-weight: 700; color: var(--accent); }
+
+/* Viral Posts */
+.viral-post {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+.viral-post:hover { background: rgba(255,255,255,0.06); }
+.viral-author {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 8px;
+}
+.viral-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8em; font-weight: 700;
+}
+.viral-name { font-weight: 600; font-size: 0.85em; }
+.viral-handle { color: var(--text-dim); font-size: 0.8em; }
+.viral-text { font-size: 0.9em; line-height: 1.4; margin-bottom: 8px; }
+.viral-stats {
+  display: flex; gap: 16px;
+  color: var(--text-dim); font-size: 0.8em;
+}
+.viral-stats span { display: flex; align-items: center; gap: 4px; }
+.stat-heart { color: var(--red); }
+.stat-rt { color: var(--green); }
+
+/* Footer */
+.footer {
+  max-width: 1200px; margin: 40px auto 20px;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8em;
+  border-top: 1px solid var(--border);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card, .top-story, .sidebar-section {
+  animation: fadeIn 0.4s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">⚡ DISCORD WIRE <span>NEWS</span></div>
+    <div class="header-time" id="clock"></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-cat="all">All</div>
+  <div class="tab" data-cat="drama">🔥 Drama</div>
+  <div class="tab" data-cat="outage">⚠️ Outages</div>
+  <div class="tab" data-cat="feature">✨ Features</div>
+  <div class="tab" data-cat="community">💬 Community</div>
+  <div class="tab" data-cat="bots">🤖 Bots</div>
+  <div class="tab" data-cat="leaks">👀 Leaks</div>
+</div>
+
+<!-- Ad Space - Top Banner -->
+<div style="text-align:center; margin: 20px 0;">
+<ins class="adsbygoogle" 
+     style="display:block" 
+     data-ad-client="ca-pub-9062981126971441" 
+     data-ad-slot="auto" 
+     data-ad-format="auto" 
+     data-full-width-responsive="true"></ins>
+</div>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+<div class="container">
+  <div id="top-story"></div>
+  <div class="grid" id="main-grid">
+    <div class="news-col" id="col-left"></div>
+    <div class="news-col" id="col-right"></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <h3>📊 Weekly Poll</h3>
+        <div id="polls"></div>
+      </div>
+      <div class="sidebar-section">
+        <h3>🔥 Viral on X</h3>
+        <div id="viral"></div>
+      </div>
+      
+      <!-- Sidebar Ad -->
+      <div class="sidebar-section" style="margin-top: 20px;">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-9062981126971441"
+             data-ad-slot="auto"
+             data-ad-format="rectangle"
+             data-full-width-responsive="true"></ins>
+        <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  ⚡ Discord Wire — Updated every 30 minutes<br>
+  Not affiliated with Discord Inc.
+</div>
+
+<script>
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleString('en-US', {
+    weekday:'short', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', timeZoneName:'short'
+  });
+}
+updateClock(); setInterval(updateClock, 60000);
+
+// Category filter
+let currentCat = 'all';
+document.getElementById('tabs').addEventListener('click', e => {
+  if (!e.target.classList.contains('tab')) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  e.target.classList.add('active');
+  currentCat = e.target.dataset.cat;
+  render();
+});
+
+// Data
+let headlines = [];
+let polls = [];
+let viralPosts = [];
+
+async function loadData() {
+  try {
+    const r = await fetch('data/headlines.json?' + Date.now());
+    const data = await r.json();
+    headlines = data.headlines || [];
+    polls = data.polls || [];
+    viralPosts = data.viral_posts || [];
+    render();
+  } catch(e) { console.error('Load error:', e); }
+}
+
+function catClass(cat) {
+  const map = {drama:'cat-drama',outage:'cat-outage',feature:'cat-feature',community:'cat-community',bots:'cat-bots',leaks:'cat-leaks'};
+  return map[cat] || 'cat-community';
+}
+
+function timeAgo(ts) {
+  if (!ts) return '';
+  const diff = (Date.now() - new Date(ts).getTime()) / 1000;
+  if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+  return Math.floor(diff/86400) + 'd ago';
+}
+
+function render() {
+  let filtered = currentCat === 'all' ? headlines : headlines.filter(h => h.category === currentCat);
+
+  // Top story
+  const top = document.getElementById('top-story');
+  if (filtered.length > 0) {
+    const t = filtered[0];
+    const catEmoji = {drama:'🔥',outage:'⚠️',feature:'✨',community:'💬',bots:'🤖',leaks:'👀'};
+    const imgHTML = t.image
+      ? `<img class="top-story-img" src="${t.image}" alt="" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\\'top-story-img-fallback\\'>${catEmoji[t.category]||'⚡'}</div>'">`
+      : `<div class="top-story-img-fallback">${catEmoji[t.category]||'⚡'}</div>`;
+    top.innerHTML = `<div class="top-story" onclick="window.open('${t.url}','_blank')">
+      <div class="top-story-inner">
+        <div class="top-story-text">
+          <span class="badge">${t.category || 'breaking'}</span>
+          <h2>${t.title}</h2>
+          <div class="meta">${t.source || ''} · ${timeAgo(t.time)}</div>
+        </div>
+        ${imgHTML}
+      </div>
+    </div>`;
+  }
+
+  // Split remaining into two columns
+  const rest = filtered.slice(1);
+  const left = rest.filter((_,i) => i%2===0);
+  const right = rest.filter((_,i) => i%2===1);
+
+  document.getElementById('col-left').innerHTML = left.map(h => cardHTML(h)).join('');
+  document.getElementById('col-right').innerHTML = right.map(h => cardHTML(h)).join('');
+
+  renderPolls();
+  renderViral();
+}
+
+function cardHTML(h) {
+  return `<div class="card" onclick="window.open('${h.url}','_blank')">
+    <span class="cat ${catClass(h.category)}">${h.category || 'news'}</span>
+    <h3>${h.title}</h3>
+    <div class="meta">${timeAgo(h.time)}</div>
+    <div class="source">${h.source || ''}</div>
+  </div>`;
+}
+
+// Polls
+function renderPolls() {
+  const el = document.getElementById('polls');
+  if (!polls.length) {
+    el.innerHTML = '<p style="color:var(--text-dim);font-size:0.85em">No polls this week</p>';
+    return;
+  }
+  el.innerHTML = polls.map((p, pi) => {
+    const votes = JSON.parse(localStorage.getItem('poll_'+pi) || 'null');
+    const totalVotes = p.options.reduce((s,o) => s + (o.votes||0), 0) + (votes !== null ? 1 : 0);
+    return `<div class="poll">
+      <div class="poll-q">${p.question}</div>
+      ${p.options.map((o, oi) => {
+        const v = (o.votes||0) + (votes===oi?1:0);
+        const pct = totalVotes ? Math.round(v/totalVotes*100) : 0;
+        const voted = votes===oi ? 'voted' : '';
+        return `<div class="poll-option ${voted}" onclick="vote(${pi},${oi})">
+          <div class="poll-bar" style="width:${votes!==null?pct:0}%"></div>
+          <div class="poll-label"><span>${o.text}</span><span class="poll-pct">${votes!==null?pct+'%':''}</span></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+}
+
+function vote(pi, oi) {
+  if (localStorage.getItem('poll_'+pi)) return;
+  localStorage.setItem('poll_'+pi, oi);
+  renderPolls();
+}
+
+// Viral
+function renderViral() {
+  const el = document.getElementById('viral');
+  if (!viralPosts.length) {
+    el.innerHTML = '<p style="color:var(--text-dim);font-size:0.85em">No viral posts found</p>';
+    return;
+  }
+  el.innerHTML = viralPosts.slice(0,5).map(p => `<div class="viral-post" onclick="window.open('${p.url||'#'}','_blank')">
+    <div class="viral-author">
+      <div class="viral-avatar">${(p.author||'?')[0].toUpperCase()}</div>
+      <div>
+        <div class="viral-name">${p.author||'Unknown'}</div>
+        <div class="viral-handle">${p.handle||''}</div>
+      </div>
+    </div>
+    <div class="viral-text">${p.text||''}</div>
+    <div class="viral-stats">
+      <span class="stat-heart">♥ ${formatNum(p.likes||0)}</span>
+      <span class="stat-rt">🔁 ${formatNum(p.retweets||0)}</span>
+      <span>💬 ${formatNum(p.replies||0)}</span>
+    </div>
+  </div>`).join('');
+}
+
+function formatNum(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1)+'M';
+  if (n >= 1000) return (n/1000).toFixed(1)+'K';
+  return n;
+}
+
+loadData();
+setInterval(loadData, 300000);
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+name = "discord-wire"
+compatibility_date = "2023-05-18"
+
+[env.production]
+name = "discord-wire"
+
+[[env.production.routes]]
+pattern = "discordwire.news/*"
+zone_name = "discordwire.news"
+
+[build]
+command = ""
