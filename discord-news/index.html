@@ -3,275 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Discord Wire ⚡ — Breaking Discord News</title>
+<title>Discord Wire — Breaking Discord News</title>
 <meta name="description" content="The pulse of Discord. Breaking news, drama, outages, and community highlights.">
-<meta property="og:title" content="Discord Wire ⚡">
+<meta property="og:title" content="Discord Wire">
 <meta property="og:description" content="The pulse of Discord. Breaking news, drama, and community highlights.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://discordwirenews.com">
 <meta property="og:image" content="https://discordwirenews.com/discord-wire-og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Discord Wire ⚡ — Breaking Discord News">
+<meta name="twitter:title" content="Discord Wire — Breaking Discord News">
 <meta name="twitter:description" content="The pulse of Discord. Breaking news, drama, outages, and community highlights.">
 <meta name="twitter:image" content="https://discordwirenews.com/discord-wire-og.png">
 <link rel="canonical" href="https://discordwirenews.com">
 <link rel="alternate" type="application/rss+xml" title="Discord Wire RSS" href="https://discordwirenews.com/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9062981126971441" crossorigin="anonymous"></script>
 <style>
 :root {
-  --bg: #0f1114;
-  --card: #1a1d23;
-  --card-hover: #22262e;
-  --border: rgba(88,101,242,0.15);
+  --bg: #0c0d10;
+  --bg-subtle: #111318;
+  --card: #16181e;
+  --card-hover: #1c1f27;
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.12);
   --accent: #5865F2;
-  --accent-glow: rgba(88,101,242,0.3);
-  --text: #e0e1e5;
-  --text-dim: #8e9297;
-  --green: #57F287;
-  --red: #ED4245;
-  --yellow: #FEE75C;
-  --pink: #EB459E;
+  --accent-light: #7289da;
+  --accent-glow: rgba(88,101,242,0.25);
+  --text: #f0f0f2;
+  --text-secondary: #b5bac1;
+  --text-dim: #6d7178;
+  --green: #23a559;
+  --red: #f23f43;
+  --yellow: #f0b232;
+  --pink: #eb459e;
+  --radius: 12px;
+  --radius-sm: 8px;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
-a:hover { color: #7983f5; }
+a { color: var(--accent-light); text-decoration: none; transition: color 0.15s; }
+a:hover { color: #fff; }
 
 /* Header */
 .header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(15,17,20,0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(12,13,16,0.8);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid var(--border);
-  padding: 16px 20px;
 }
 .header-inner {
   max-width: 1200px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
 }
 .logo {
-  font-size: 1.5em; font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--pink));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: 1.25em; font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fff;
+  display: flex; align-items: center; gap: 8px;
 }
-.logo span { font-size: 0.7em; }
-.header-time { color: var(--text-dim); font-size: 0.85em; }
+.logo-icon {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85em;
+}
+.logo .wire { color: var(--accent-light); }
+.header-right {
+  display: flex; align-items: center; gap: 16px;
+}
+.header-time {
+  color: var(--text-dim); font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+.live-dot {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--green); font-size: 0.75em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.live-dot::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(35,165,89,0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(35,165,89,0); }
+}
 
 /* Category Tabs */
+.tabs-wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding: 12px 24px 0;
+}
 .tabs {
-  max-width: 1200px; margin: 16px auto 0;
-  padding: 0 20px;
-  display: flex; gap: 8px; overflow-x: auto;
+  display: flex; gap: 6px; overflow-x: auto;
   scrollbar-width: none;
+  padding-bottom: 12px;
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  padding: 6px 16px; border-radius: 20px;
-  background: var(--card); border: 1px solid var(--border);
-  color: var(--text-dim); font-size: 0.85em; font-weight: 500;
+  padding: 7px 14px; border-radius: 100px;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-secondary); font-size: 0.8em; font-weight: 500;
   cursor: pointer; white-space: nowrap;
-  transition: all 0.2s;
+  transition: all 0.15s ease;
 }
-.tab:hover, .tab.active {
-  background: var(--accent); color: #fff; border-color: var(--accent);
+.tab:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+.tab.active {
+  background: var(--accent); color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(88,101,242,0.3);
 }
 
 /* Main Grid */
-.container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 16px 24px 40px; }
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 340px;
-  gap: 20px;
+  grid-template-columns: 1fr 1fr 320px;
+  gap: 16px;
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .sidebar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+@media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
+  .sidebar { grid-template-columns: 1fr; }
+  .header-inner { padding: 12px 16px; }
+  .tabs-wrap { padding: 8px 16px 0; }
+  .container { padding: 12px 16px 32px; }
 }
 
 /* Top Story */
 .top-story {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, rgba(88,101,242,0.15), rgba(235,69,158,0.1));
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px;
-  position: relative; overflow: hidden;
-  transition: transform 0.2s;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.2s ease;
+  cursor: pointer;
 }
-.top-story:hover { transform: translateY(-2px); }
-.top-story .badge {
-  display: inline-block; padding: 4px 12px;
-  background: var(--accent); color: #fff;
-  border-radius: 20px; font-size: 0.75em; font-weight: 600;
-  text-transform: uppercase; letter-spacing: 0.5px;
-  margin-bottom: 12px;
+.top-story:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
 }
 .top-story-inner {
-  display: flex; gap: 24px; align-items: center;
+  display: flex; gap: 0; align-items: stretch;
 }
-.top-story-text { flex: 1; }
+.top-story-text {
+  flex: 1; padding: 28px 32px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.top-story .badge {
+  display: inline-flex; align-items: center; width: fit-content;
+  padding: 4px 10px;
+  background: var(--accent); color: #fff;
+  border-radius: 6px; font-size: 0.65em; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
 .top-story-img {
-  width: 280px; height: 180px; flex-shrink: 0;
-  border-radius: 12px; object-fit: cover;
-  background: linear-gradient(135deg, rgba(88,101,242,0.3), rgba(235,69,158,0.2));
+  width: 340px; flex-shrink: 0;
+  object-fit: cover;
+  background: linear-gradient(135deg, rgba(88,101,242,0.2), rgba(235,69,158,0.15));
 }
 .top-story-img-fallback {
-  width: 280px; height: 180px; flex-shrink: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(88,101,242,0.4), rgba(235,69,158,0.3));
+  width: 340px; flex-shrink: 0;
+  background: linear-gradient(135deg, #1a1f3d, #2d1a3d);
   display: flex; align-items: center; justify-content: center;
   font-size: 4em;
 }
 @media (max-width: 700px) {
   .top-story-inner { flex-direction: column-reverse; }
-  .top-story-img { width: 100%; height: 160px; }
+  .top-story-img, .top-story-img-fallback { width: 100%; height: 180px; }
+  .top-story-text { padding: 20px; }
 }
 .top-story h2 {
-  font-size: 1.8em; font-weight: 800; line-height: 1.2;
-  margin-bottom: 8px;
+  font-size: 1.6em; font-weight: 800; line-height: 1.2;
+  margin-bottom: 8px; letter-spacing: -0.01em;
 }
-.top-story .meta { color: var(--text-dim); font-size: 0.85em; }
+.top-story .meta { color: var(--text-dim); font-size: 0.8em; }
 
 /* News Cards */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 16px;
-  transition: all 0.2s;
+  transition: all 0.15s ease;
   cursor: pointer;
 }
 .card:hover {
   background: var(--card-hover);
-  border-color: var(--accent-glow);
+  border-color: var(--border-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
 }
 .card .cat {
   display: inline-block; padding: 2px 8px;
-  border-radius: 4px; font-size: 0.7em; font-weight: 600;
-  text-transform: uppercase; letter-spacing: 0.5px;
+  border-radius: 5px; font-size: 0.65em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
   margin-bottom: 8px;
 }
-.cat-drama { background: rgba(237,66,69,0.2); color: var(--red); }
-.cat-outage { background: rgba(254,231,92,0.2); color: var(--yellow); }
-.cat-feature { background: rgba(87,242,135,0.2); color: var(--green); }
-.cat-community { background: rgba(88,101,242,0.2); color: var(--accent); }
-.cat-bots { background: rgba(235,69,158,0.2); color: var(--pink); }
-.cat-leaks { background: rgba(255,255,255,0.1); color: #fff; }
-.card h3 { font-size: 1em; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
-.card .meta { color: var(--text-dim); font-size: 0.8em; }
-.card .source { color: var(--text-dim); font-size: 0.75em; margin-top: 8px; }
+.cat-drama { background: rgba(242,63,67,0.12); color: var(--red); }
+.cat-outage { background: rgba(240,178,50,0.12); color: var(--yellow); }
+.cat-feature { background: rgba(35,165,89,0.12); color: var(--green); }
+.cat-community { background: rgba(88,101,242,0.12); color: var(--accent-light); }
+.cat-bots { background: rgba(235,69,158,0.12); color: var(--pink); }
+.cat-leaks { background: rgba(255,255,255,0.08); color: var(--text-secondary); }
+.card h3 { font-size: 0.92em; font-weight: 600; margin-bottom: 8px; line-height: 1.35; }
+.card .meta { color: var(--text-dim); font-size: 0.75em; }
+.card .source { color: var(--text-dim); font-size: 0.72em; margin-top: 6px; }
 
 .news-col { display: flex; flex-direction: column; gap: 12px; }
 
 /* Sidebar */
-.sidebar { display: flex; flex-direction: column; gap: 20px; }
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
 .sidebar-section {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 16px;
 }
 .sidebar-section h3 {
-  font-size: 0.9em; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 1px;
-  color: var(--accent);
-  margin-bottom: 12px;
+  font-size: 0.78em; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
   display: flex; align-items: center; gap: 8px;
 }
 
 /* Polls */
 .poll { margin-bottom: 16px; }
+.poll:last-child { margin-bottom: 0; }
 .poll-q {
-  font-size: 0.95em; font-weight: 600;
-  margin-bottom: 10px;
+  font-size: 0.88em; font-weight: 600;
+  margin-bottom: 10px; line-height: 1.35;
 }
 .poll-option {
   position: relative;
-  background: rgba(88,101,242,0.1);
+  background: rgba(255,255,255,0.03);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 10px 14px;
   margin-bottom: 6px;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.2s;
+  transition: all 0.15s ease;
 }
-.poll-option:hover { border-color: var(--accent); }
+.poll-option:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.05); }
 .poll-option.voted { border-color: var(--accent); }
 .poll-bar {
   position: absolute; left: 0; top: 0; bottom: 0;
-  background: rgba(88,101,242,0.2);
-  border-radius: 8px;
-  transition: width 0.5s ease;
+  background: rgba(88,101,242,0.15);
+  border-radius: var(--radius-sm);
+  transition: width 0.4s ease;
 }
 .poll-label {
   position: relative; z-index: 1;
   display: flex; justify-content: space-between;
-  font-size: 0.85em;
+  font-size: 0.82em;
 }
-.poll-pct { font-weight: 700; color: var(--accent); }
+.poll-pct { font-weight: 700; color: var(--accent-light); }
 
 /* Viral Posts */
 .viral-post {
-  background: rgba(255,255,255,0.03);
+  background: rgba(255,255,255,0.02);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 12px;
-  margin-bottom: 10px;
-  transition: all 0.2s;
+  margin-bottom: 8px;
+  transition: all 0.15s ease;
+  cursor: pointer;
 }
-.viral-post:hover { background: rgba(255,255,255,0.06); }
+.viral-post:last-child { margin-bottom: 0; }
+.viral-post:hover { background: rgba(255,255,255,0.04); border-color: var(--border-hover); }
 .viral-author {
   display: flex; align-items: center; gap: 8px;
   margin-bottom: 8px;
 }
 .viral-avatar {
-  width: 32px; height: 32px;
+  width: 28px; height: 28px;
   border-radius: 50%;
   background: var(--accent);
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.8em; font-weight: 700;
+  font-size: 0.7em; font-weight: 700; color: #fff;
 }
-.viral-name { font-weight: 600; font-size: 0.85em; }
-.viral-handle { color: var(--text-dim); font-size: 0.8em; }
-.viral-text { font-size: 0.9em; line-height: 1.4; margin-bottom: 8px; }
+.viral-name { font-weight: 600; font-size: 0.82em; }
+.viral-handle { color: var(--text-dim); font-size: 0.75em; }
+.viral-text { font-size: 0.85em; line-height: 1.4; margin-bottom: 8px; color: var(--text-secondary); }
 .viral-stats {
-  display: flex; gap: 16px;
-  color: var(--text-dim); font-size: 0.8em;
+  display: flex; gap: 14px;
+  color: var(--text-dim); font-size: 0.75em;
 }
-.viral-stats span { display: flex; align-items: center; gap: 4px; }
+.viral-stats span { display: flex; align-items: center; gap: 3px; }
 .stat-heart { color: var(--red); }
 .stat-rt { color: var(--green); }
 
 /* Footer */
 .footer {
-  max-width: 1200px; margin: 40px auto 20px;
-  padding: 20px;
+  max-width: 1200px; margin: 0 auto;
+  padding: 24px;
   text-align: center;
   color: var(--text-dim);
-  font-size: 0.8em;
+  font-size: 0.75em;
   border-top: 1px solid var(--border);
 }
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .card, .top-story, .sidebar-section {
-  animation: fadeIn 0.4s ease forwards;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Ad styling */
+.ad-slot {
+  text-align: center;
+  margin: 16px 0;
 }
 </style>
 </head>
@@ -279,28 +350,36 @@ a:hover { color: #7983f5; }
 
 <div class="header">
   <div class="header-inner">
-    <div class="logo">⚡ DISCORD WIRE <span>NEWS</span></div>
-    <div class="header-time" id="clock"></div>
+    <div class="logo">
+      <div class="logo-icon">W</div>
+      DISCORD <span class="wire">WIRE</span>
+    </div>
+    <div class="header-right">
+      <div class="live-dot">Live</div>
+      <div class="header-time" id="clock"></div>
+    </div>
   </div>
 </div>
 
-<div class="tabs" id="tabs">
-  <div class="tab active" data-cat="all">All</div>
-  <div class="tab" data-cat="drama">🔥 Drama</div>
-  <div class="tab" data-cat="outage">⚠️ Outages</div>
-  <div class="tab" data-cat="feature">✨ Features</div>
-  <div class="tab" data-cat="community">💬 Community</div>
-  <div class="tab" data-cat="bots">🤖 Bots</div>
-  <div class="tab" data-cat="leaks">👀 Leaks</div>
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-cat="all">All</div>
+    <div class="tab" data-cat="drama">Drama</div>
+    <div class="tab" data-cat="outage">Outages</div>
+    <div class="tab" data-cat="feature">Features</div>
+    <div class="tab" data-cat="community">Community</div>
+    <div class="tab" data-cat="bots">Bots</div>
+    <div class="tab" data-cat="leaks">Leaks</div>
+  </div>
 </div>
 
 <!-- Ad Space - Top Banner -->
-<div style="text-align:center; margin: 20px 0;">
-<ins class="adsbygoogle" 
-     style="display:block" 
-     data-ad-client="ca-pub-9062981126971441" 
-     data-ad-slot="auto" 
-     data-ad-format="auto" 
+<div class="ad-slot">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-9062981126971441"
+     data-ad-slot="auto"
+     data-ad-format="auto"
      data-full-width-responsive="true"></ins>
 </div>
 <script>
@@ -314,16 +393,16 @@ a:hover { color: #7983f5; }
     <div class="news-col" id="col-right"></div>
     <div class="sidebar" id="sidebar">
       <div class="sidebar-section">
-        <h3>📊 Weekly Poll</h3>
+        <h3>Weekly Poll</h3>
         <div id="polls"></div>
       </div>
       <div class="sidebar-section">
-        <h3>🔥 Viral on X</h3>
+        <h3>Viral on X</h3>
         <div id="viral"></div>
       </div>
-      
+
       <!-- Sidebar Ad -->
-      <div class="sidebar-section" style="margin-top: 20px;">
+      <div class="sidebar-section">
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="ca-pub-9062981126971441"
@@ -339,7 +418,7 @@ a:hover { color: #7983f5; }
 </div>
 
 <div class="footer">
-  ⚡ Discord Wire — Updated every 30 minutes<br>
+  Discord Wire &mdash; Updated every 30 minutes<br>
   Not affiliated with Discord Inc.
 </div>
 
@@ -386,10 +465,15 @@ function catClass(cat) {
 
 function timeAgo(ts) {
   if (!ts) return '';
-  const diff = (Date.now() - new Date(ts).getTime()) / 1000;
+  const date = new Date(ts);
+  if (isNaN(date.getTime())) return ts; // fallback: show raw string if unparseable
+  const diff = (Date.now() - date.getTime()) / 1000;
+  if (diff < 0) return 'just now';
+  if (diff < 60) return 'just now';
   if (diff < 3600) return Math.floor(diff/60) + 'm ago';
   if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
-  return Math.floor(diff/86400) + 'd ago';
+  if (diff < 604800) return Math.floor(diff/86400) + 'd ago';
+  return date.toLocaleDateString('en-US', { month:'short', day:'numeric' });
 }
 
 function render() {
@@ -408,11 +492,13 @@ function render() {
         <div class="top-story-text">
           <span class="badge">${t.category || 'breaking'}</span>
           <h2>${t.title}</h2>
-          <div class="meta">${t.source || ''} · ${timeAgo(t.time)}</div>
+          <div class="meta">${t.source || ''} &middot; ${timeAgo(t.time)}</div>
         </div>
         ${imgHTML}
       </div>
     </div>`;
+  } else {
+    top.innerHTML = '';
   }
 
   // Split remaining into two columns
@@ -440,7 +526,7 @@ function cardHTML(h) {
 function renderPolls() {
   const el = document.getElementById('polls');
   if (!polls.length) {
-    el.innerHTML = '<p style="color:var(--text-dim);font-size:0.85em">No polls this week</p>';
+    el.innerHTML = '<p style="color:var(--text-dim);font-size:0.82em">No polls this week</p>';
     return;
   }
   el.innerHTML = polls.map((p, pi) => {
@@ -471,7 +557,7 @@ function vote(pi, oi) {
 function renderViral() {
   const el = document.getElementById('viral');
   if (!viralPosts.length) {
-    el.innerHTML = '<p style="color:var(--text-dim);font-size:0.85em">No viral posts found</p>';
+    el.innerHTML = '<p style="color:var(--text-dim);font-size:0.82em">No viral posts found</p>';
     return;
   }
   el.innerHTML = viralPosts.slice(0,5).map(p => `<div class="viral-post" onclick="window.open('${p.url||'#'}','_blank')">
@@ -484,9 +570,9 @@ function renderViral() {
     </div>
     <div class="viral-text">${p.text||''}</div>
     <div class="viral-stats">
-      <span class="stat-heart">♥ ${formatNum(p.likes||0)}</span>
-      <span class="stat-rt">🔁 ${formatNum(p.retweets||0)}</span>
-      <span>💬 ${formatNum(p.replies||0)}</span>
+      <span class="stat-heart">&#9829; ${formatNum(p.likes||0)}</span>
+      <span class="stat-rt">&#8635; ${formatNum(p.retweets||0)}</span>
+      <span>&#128172; ${formatNum(p.replies||0)}</span>
     </div>
   </div>`).join('');
 }

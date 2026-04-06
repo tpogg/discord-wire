@@ -124,23 +124,17 @@ def clean(text):
     return text
 
 
-def relative_time(ts):
-    """Convert timestamp to relative time string."""
+def to_iso(ts):
+    """Convert a timestamp (unix or ISO string) to ISO 8601 string."""
     if isinstance(ts, str):
         try:
             dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
-            ts = dt.timestamp()
+            return dt.isoformat()
         except:
             return ts
-    diff = time.time() - ts
-    if diff < 3600:
-        return f"{int(diff/60)}m ago"
-    elif diff < 86400:
-        return f"{int(diff/3600)}h ago"
-    elif diff < 604800:
-        return f"{int(diff/86400)}d ago"
-    else:
-        return datetime.fromtimestamp(ts).strftime("%b %d")
+    if isinstance(ts, (int, float)) and ts > 0:
+        return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
 # ── SOURCES ──────────────────────────────────────────────────────────────────
@@ -172,7 +166,7 @@ def scrape_discord_status():
                 "title": clean(inc.get("name", "Unknown incident")),
                 "url": inc.get("shortlink", "https://discordstatus.com"),
                 "source": "Discord Status",
-                "time": relative_time(inc.get("created_at", "")),
+                "time": to_iso(inc.get("created_at", "")),
                 "ts": inc.get("created_at", ""),
             })
 
@@ -202,7 +196,7 @@ def scrape_reddit(subreddit, limit=10):
             "title": title,
             "url": permalink,
             "source": f"r/{subreddit}",
-            "time": relative_time(created),
+            "time": to_iso(created),
             "ts": created,
             "flair": flair,
             "score": d.get("score", 0),
@@ -237,7 +231,7 @@ def scrape_discord_blog():
             "title": title,
             "url": f"https://discord.com{path}",
             "source": "Discord Blog",
-            "time": "recent",
+            "time": datetime.now(timezone.utc).isoformat(),
             "ts": time.time(),
         })
 
